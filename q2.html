@@ -1,1 +1,64 @@
-<!-- rewrite this document with the required content -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tim Berners-Lee and the World Wide Web</title>
+</head>
+
+<body>
+
+    <main>
+        <h1>Tim Berners-Lee and the World Wide Web</h1>
+
+        <a href="https://en.wikipedia.org/wiki/Tim_Berners-Lee">
+            <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Tim_Berners-Lee.jpg"
+                alt="Portrait of Tim Berners-Lee"
+                width="250">
+        </a>
+
+        <h2>Three Important Parts of the World Wide Web</h2>
+
+        <ul>
+            <li>
+                <strong>HTML:</strong>
+                HyperText Markup Language is used to structure content
+                on web pages.
+            </li>
+
+            <li>
+                <strong>URL:</strong>
+                Uniform Resource Locator is the address used to find
+                a resource on the Web.
+            </li>
+
+            <li>
+                <strong>HTTP:</strong>
+                HyperText Transfer Protocol allows browsers and web
+                servers to communicate and exchange information.
+            </li>
+        </ul>
+    </main>
+
+    <footer>
+        <p>
+            &copy; <x-copyright-year></x-copyright-year>
+            All Rights Reserved.
+        </p>
+    </footer>
+
+    <script>
+        class CopyrightYear extends HTMLElement {
+            connectedCallback() {
+                this.innerHTML = new Date().getFullYear();
+            }
+        }
+
+        customElements.define("x-copyright-year", CopyrightYear);
+    </script>
+
+</body>
+</html>
