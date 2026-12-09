@@ -1,34 +1,61 @@
-<!DOCTYPE html>
 
+<!DOCTYPE html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pi Day Countdown</title>
 </head>
 
 <body>
-    <h1>There are <x-daysleft></x-daysleft> day(s) left until PI Day (<x-piday></x-piday>).</h1>
+    <h1>
+        There are <x-daysleft></x-daysleft> day(s) left until PI Day
+        (<x-piday></x-piday>).
+    </h1>
+
+    <script>
+        class DaysLeft extends HTMLElement {
+            connectedCallback() {
+                let today = new Date();
+                today.setHours(0, 0, 0, 0);
+
+                let nPiDay = new Date(today.getFullYear(), 2, 14);
+
+                let nSeconds = 1000 * 60 * 60 * 24;
+                let nDaysLeft = Math.ceil(
+                    (nPiDay.getTime() - today.getTime()) / nSeconds
+                );
+
+                if (nDaysLeft < 0) {
+                    nPiDay = new Date(today.getFullYear() + 1, 2, 14);
+
+                    nDaysLeft = Math.ceil(
+                        (nPiDay.getTime() - today.getTime()) / nSeconds
+                    );
+                }
+
+                this.innerHTML = nDaysLeft;
+            }
+        }
+
+        customElements.define("x-daysleft", DaysLeft);
+
+        class PiDay extends HTMLElement {
+            connectedCallback() {
+                let today = new Date();
+                today.setHours(0, 0, 0, 0);
+
+                let nPiDay = new Date(today.getFullYear(), 2, 14);
+
+                if (nPiDay < today) {
+                    nPiDay = new Date(today.getFullYear() + 1, 2, 14);
+                }
+
+                this.innerHTML = nPiDay.toLocaleDateString('en-CA');
+            }
+        }
+
+        customElements.define("x-piday", PiDay);
+    </script>
 </body>
-<script>
-    class DaysLeft extends HTMLElement{
-        connectedCallback(){
-            let today=new Date();
-            let nPiDay=new Date(today.getFullYear(), 2, 14);
-            let nSeconds = 1000*60*60*24;
-            let nDaysLeft = Math.ceil((nPiDay.getTime()-today.getTime())/(nSeconds));
-            console.log(nDaysLeft); //logs the value we are looking for in our heading
-            // put your "secret sauce here to get this in to the document
-        }
-    }
-
-    customElements.define("x-daysleft", DaysLeft);
-
-    class PiDay extends HTMLElement{
-        connectedCallback(){
-            let today=new Date();
-            let nPiDay=new Date(today.getFullYear(), 2, 14);
-            this.innerHTML = nPiDay.toLocaleDateString('en-CA');
-        }
-    }
-
-    customElements.define("x-piday", PiDay);
-</script>
-
 </html>
